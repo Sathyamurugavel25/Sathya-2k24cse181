@@ -1,0 +1,652 @@
+1. Add digits:
+
+class Solution {
+public:
+    int addDigits(int num) {
+        while(num>=10){
+            
+            int sum=0;
+            while(num>0){
+               int d=num%10;
+               sum+=d;
+               num/=10;
+          }
+           num=sum;
+        }
+       return num;
+    
+    }
+};
+
+2.Happy Number:
+
+class Solution {
+    public boolean isHappy(int n) { 
+        
+        while(n!=1 && n!=4){
+            int sum=0;
+            while(n>0){
+                int d=n%10;
+                sum+=d*d;
+                n/=10;
+            }
+            n=sum;
+        }
+        if(n==1){
+            return true;
+        }
+        return false;
+    }
+}
+
+3. Number of Steps to Reduce a Number to Zero:
+class Solution {
+    public int numberOfSteps(int num) {
+        int cnt=0;
+        while(num!=0){
+            if(num%2==0){
+                num=num/2;
+                cnt++;
+            }
+            else {
+                num=num-1;
+                cnt++;  
+            } 
+        }
+        return cnt;
+    }
+}
+
+4.Power of 2:
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+        if(n<=0){
+            return false;
+        }
+        while(n%2==0){
+            n/=2;
+        }
+            return n==1;
+    }
+}
+5.Number of 1 Bits:
+class Solution {
+    public int hammingWeight(int n) {
+        int cnt=0;
+        while(n!=0){
+            n=n&(n-1);
+            cnt++;
+        }
+        return cnt;
+    }
+}
+6.Number of Common Factors:
+class Solution {
+    public int commonFactors(int a, int b) {
+        int cnt=0;
+        if(a>b){
+            for(int i=1;i<=a;i++){
+                if(a%i==0 && b%i==0){
+                cnt++;
+                }
+            }
+        }
+        else{
+            for(int i=1;i<=b;i++){
+                if(a%i==0 && b%i==0){
+                cnt++;
+                }
+            }
+        }
+        
+        return cnt;
+    }
+}
+7.Three Divisors:
+class Solution {
+    public boolean isThree(int n) {
+        int cnt=0;
+        for(int i=1;i<=n;i++){
+            if(n%i==0){
+               cnt++; 
+            }
+        }
+        if(cnt==3)
+            return true;
+        else 
+            return false;
+    }
+}
+8.N-th Tribonacci Number:
+class Solution {
+    public int tribonacci(int n) {
+        
+        int a=0,b=1,c=1,d;
+        
+            if(n==0)
+                return a;
+            else if(n==1){
+                return b;
+            }
+            else if(n==2){
+                return c;
+            }
+            else{
+                for(int i=3;i<=n;i++){
+                    d=a+b+c;
+                    a=b;
+                    b=c;
+                    c=d;
+                }
+            return c;
+            }
+        
+    }
+}
+9.Minimum Cuts to Divide a Circle:
+class Solution {
+    public int numberOfCuts(int n) {
+        if(n==1)
+            return 0;
+        if(n%2==0){
+            n=n/2;
+            return n;
+        }
+        else
+            return n;
+    }
+}
+10.Single Number:
+class Solution {
+    public int singleNumber(int[] nums) {
+        
+        for(int i=0;i<nums.length;i++){
+            int cnt=0;
+            for(int j=0;j<nums.length;j++){
+                if(nums[i]==nums[j]){
+                    cnt++;
+                }
+            }
+            if(cnt==1){
+                return nums[i];
+                
+            }
+        }
+        return 0;
+    }
+}
+11.Move Zeroes:
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int k=0;
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]!=0){
+                    nums[k]=nums[i];
+                    k++;
+            }
+        }
+        for(int i=k;i<nums.length;i++){
+                nums[k]=0;
+                k++;
+         }
+        for(int i=0;i<nums.length;i++){
+                System.out.print(nums[i]+" ");
+        }
+            
+        
+    }
+}
+12.Count Digits:
+class Solution {
+    static int evenlyDivides(int n) {
+        int cnt=0;
+        int a=n;
+        while(a>0){
+            int d=a%10;
+            if(d!=0 && n%d==0){
+                cnt++;
+            }
+            a=a/10;
+        }
+        return cnt;
+   
+    }
+}
+13.Reverse digits:
+class Solution {
+    public int reverseDigits(int n) {
+        // Code here
+        String rev="";
+        while(n>=1){
+            int a=n%10;
+            n=n/10;
+            rev+=a;
+        }
+        int rd=Integer.parseInt(rev);
+        return rd;
+    }
+}
+14.Leap Year:
+class Solution {
+    static boolean isLeap(int N) {
+        // code here
+        if((N%4==0 && N%100!=0)||(N%400==0)){
+            return true;
+        }
+        else
+            return false;
+    }
+}
+15.Palindrome
+class Solution {
+    public boolean isPalindrome(int n) {
+        boolean istrue=false;
+        int a=n;
+        int rev=0;
+        while(n>0){
+            int d=n%10;
+            rev=rev*10+d;
+            n/=10;
+        }
+        
+        if(rev==a){
+            istrue= true;
+        }
+        return istrue;
+    }
+}
+16.Prime Number
+class Solution {
+    static boolean isPrime(int n) {
+        boolean isprime=true;
+        if(n<=1){
+            isprime=false;
+        }
+        for(int i=2;i<=n/2;i++){
+            if(n%i==0){
+                isprime=false;
+                break;
+            }
+        }
+        if(isprime){
+            return true;
+        }
+        return false;
+    }
+}
+17.Armstrong Number
+class Solution {
+    static boolean armstrongNumber(int n) {
+        int sum=0;
+        int a=n;
+        while(n>0){
+            int d= n%10;
+            sum+=d*d*d;
+            n=n/10;
+        }
+        if(a==sum)
+        {
+            return true;
+        }
+        return false;
+    }
+}
+18.Perfect Numbers
+class Solution {
+    static boolean isPerfect(int n) {
+        // code here
+        int sum=0;
+        for(int i=1;i<=n/2;i++){
+            if(n%i==0){
+                sum+=i;
+            }
+        }
+        if(sum==n){
+            return true;
+        }
+        return false;
+    }
+};
+19.Sum Except First and Last
+class Solution {
+    int sumExceptFirstLast(int[] arr) {
+        // your code here
+        int sum=0;
+        for(int i=1;i<arr.length-1;i++){
+            sum+=arr[i];
+        }
+        return sum;
+    }
+}
+20.Check for Binary String
+class Solution {
+    boolean isBinary(String s) {
+        // Your code here
+        int l=s.length();
+       
+        for(int i=0;i<l;i++){
+           boolean bin=false;
+           if(s.charAt(i)=='1'||s.charAt(i)=='0'){
+               bin=true;
+           } 
+        
+          if(!bin){
+            return false;
+        }
+      }
+        return true;
+        
+    }
+}
+21.Basic Arithmetic Operations
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+
+    int a,b,add,sub,mult,div,rem;
+    scanf("%d %d",&a,&b);
+    add=a+b;
+    if(a>b){
+        sub=a-b;
+    }
+    else{
+        sub=b-a;
+        }
+    mult=a*b;
+    if(b!=0){
+        div=a/b;   
+    }
+    rem= a%b;
+    printf("Sum: %d\n",add);
+    printf("Difference: %d\n",sub);
+    printf("Product: %d\n",mult);
+    printf("Quotient: %d\n",div);
+    printf("Remainder: %d\n",rem);
+    return 0;
+}
+22.Greatest of Three Numbers
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int a, b,c;
+    scanf("%d %d %d",&a,&b,&c);
+    if((a==b && a>c) || (a==c && a>b) || (b==c && b>a) || (a==b && b==c)){
+        printf("There is a tie for the greatest number");
+        }
+    else if(a>b && a>c){
+        printf("%d is the greatest",a);
+        }
+    else if(b>c){
+        printf("%d is the greatest",b);
+        }
+    else 
+        printf("%d is the greatest",c);
+    
+    return 0;
+}
+23.Rectangle Pattern
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+
+    int a,b;
+    scanf("%d %d",&a,&b);
+    for(int i=0;i<a;i++){
+        for(int j=0;j<b;j++){
+            printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+24.Staircase of Stars
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+
+    int n;
+    scanf("%d",&n);
+    for(int i=0;i<n;i++){
+        for(int j=0;j<=i;j++){
+            printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+25.Descending Star Steps
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int n;
+    scanf("%d",&n);
+    for(int i=n;i>0;i--){
+        for(int j=1;j<=i;j++){
+            printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+26.Sum of Elements in Array
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int n; 
+    scanf("%d",&n);
+    int arr[n];
+    for(int i=0;i<n;i++){
+        scanf("%d ",&arr[i]);
+    }
+    int sum=0;
+    for(int i=0;i<n;i++){
+        sum+=arr[i];
+    }
+    printf("%d",sum);
+    return 0;
+}
+27.Sum Based on Even/Odd Elements and Indexes
+import java.io.*;
+import java.util.*;
+import java.util.Scanner;
+
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc= new Scanner(System.in);
+	    int n= sc.nextInt();
+	    int arr[]= new int [n];
+	    for(int i=0;i<n;i++){
+	        arr[i]=sc.nextInt();
+	    }
+	    int Esum=0,Osum=0,Eind=0,Oind=0;
+	    for(int i=0;i<n;i++){
+	        if(arr[i]%2==0){
+	            Esum+=arr[i];
+	        }
+	        else if(arr[i]%2==1){
+	            Osum+=arr[i];
+	        }
+            if(i%2==0){
+	            Eind+=arr[i];
+	        }
+            else if(i%2==1){
+                Oind+=arr[i];
+            }      
+	   }
+	   System.out.print(Esum+" ");
+	   System.out.print(Osum+" ");
+    System.out.print(Eind+" ");
+    System.out.print(Oind);
+	}
+}
+
+28.Reverse the Array
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+int main() {
+       int n;
+       scanf("%d",&n);
+        int arr[n];
+        for(int i=0;i<n;i++){
+            scanf("%d",&arr[i]);
+        }
+        for(int i=n-1;i>=0;i--){
+           printf("%d ",arr[i]);
+
+        }
+    return 0;
+}
+29.Swap Neighbour Elements in an Array
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int n;
+    scanf("%d",&n);
+		int arr[n];
+		for(int i=0;i<n;i++){
+		    scanf("%d",&arr[i]);
+		}
+		int i=0;
+		while(i<n){
+		    if(i+1<n){
+		    int temp=arr[i];
+		    arr[i]=arr[i+1];
+       arr[i+1]=temp;
+		    printf("%d %d ",arr[i],arr[i+1]);
+		    i+=2;
+		}
+		else{
+		    printf("%d",arr[i]);
+		    i++;
+		}
+		}
+    return 0;
+}
+30.First n Fibonacci
+class Solution {
+    public static int[] fibonacciNumbers(int n) {
+        // Your code here
+         int a=0,b=1,c;
+         int ans[]= new int[n];
+         int i=0;
+         while(i<n){
+           c=a+b;
+           if(i==0){
+               ans[i]=a;
+           }
+           else if(i==1){
+               ans[i]=b;
+           }
+           else{
+           ans[i]=c;
+           a=b;
+           b=c;
+           }
+           i++;
+           
+        }
+31.Inverted Right AngleTriangle
+class Solution {
+  public:
+    void printPattern(int n) {
+        // code here
+        for(int i=n;i>0;i--)
+        {
+            for(int j=0;j<i;j++)
+            {
+              printf("*);
+            }
+            printf("\n);
+        }
+    }
+}
+
+32.Print Square wall
+
+#include<stdio.h>
+int main() {
+    // code here
+    int n;
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++)
+    {
+      for(int j=1;j<=n;j++)
+    {
+       printf("* ");
+    }
+    printf("\n");
+    }
+    return 0;
+}
+
+33. Print Square
+#include <stdio.h>
+int main() {
+    int n;
+    scanf("%d", &n);
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n;j++){
+            if(i==1||i==n||j==1||j==n){
+                printf("* ");
+            }
+            else{
+                printf("  ");
+            }  
+        }
+        printf("\n");
+    }
+    return 0;
+}
+34.for loop 2
+class Solution {
+    public void printEvenIndices(String s) {
+        // code here
+        for(int i=0;i<s.length();i+=2){
+            char c= s[i];
+            printf("%d",c);
+        }
+    }
+}
+35.Max Min
+class Solution {
+    public static int findSum(int A[], int N) {
+        // code here
+        int max=A[0], min=A[0];
+        for(int i=0;i<N;i++){
+            
+            if(max<A[i]){
+                max=A[i];
+            }
+        }
+        for(int i=0;i<N;i++){
+            if(min>A[i]){
+                min=A[i];
+            } 
+        }
+        return max+min;
+    }
+}
